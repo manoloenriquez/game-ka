@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "@fontsource/bagel-fat-one/latin-400.css";
+@import "@fontsource/bagel-fat-one/latin-ext-400.css";
+@import "@fontsource-variable/figtree/wght.css";
+
+/* Neither brand font has a peso sign, so it comes from Hanken Grotesk (OFL, see fonts/). */
+@font-face { font-family: "Peso"; src: url("./fonts/peso-500.woff2") format("woff2"); font-weight: 300 500; unicode-range: U+20B1; font-display: swap; }
+@font-face { font-family: "Peso"; src: url("./fonts/peso-700.woff2") format("woff2"); font-weight: 501 900; unicode-range: U+20B1; font-display: swap; }
+@font-face { font-family: "Peso Display"; src: url("./fonts/peso-900.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+20B1; font-display: swap; }
+
+@theme {
+  --color-*: initial;
+  --color-white: #fffdf7;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-cream: #fff4df;
+  --color-paper: #fffbf2;
+  --color-line: #ecdcbf;
+  --color-ink: #2b0f3a;
+  --color-soft: #6a5474;
+  --color-orange: #ff6b2c;
+  --color-orange-soft: #ffe0cc;
+  --color-purple: #6a1fd0;
+  --color-purple-soft: #ebdcff;
+  --color-lime: #c8f031;
+  --color-lime-soft: #edfab8;
+  --color-pink: #ff8fb8;
+  --color-sky: #7cc8ff;
+  --color-mango: #ffc53d;
+  --color-danger: #b3261e;
+  --color-danger-soft: #ffe1dc;
+
+  --font-sans: "Figtree Variable", "Peso", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bagel Fat One", "Peso Display", "Figtree Variable", ui-sans-serif, sans-serif;
+
+  --radius-card: 28px;
+  --radius-field: 18px;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply min-h-dvh font-sans text-base leading-normal antialiased;
+    overflow-wrap: anywhere;
+  }
+  h1, h2, h3 { @apply font-display leading-[1.02] text-balance; font-weight: 400; }
+  button, [role="button"], label, summary { cursor: pointer; touch-action: manipulation; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-purple); outline-offset: 3px; }
+  ::selection { background: var(--color-lime); color: var(--color-ink); }
+  /* 16px stops iOS from zooming into fields. */
+  input, select, textarea { font-size: 16px; }
+}
+
+@utility press {
+  transition: transform 140ms var(--ease-out-strong), background-color 140ms, border-color 140ms, color 140ms, opacity 140ms;
+  &:active:not(:disabled) { transform: scale(0.97); }
+}
+@utility field {
+  @apply w-full rounded-field border-2 border-line bg-paper px-4 py-3 text-ink placeholder:text-soft/70;
+  min-height: 52px;
+  &:focus { outline: none; border-color: var(--color-purple); }
+  &[aria-invalid="true"] { border-color: var(--color-danger); }
+}
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+@layer components {
+  .slider { appearance: none; width: 100%; height: 44px; background: transparent; }
+  .slider::-webkit-slider-runnable-track {
+    height: 14px; border-radius: 99px;
+    background: linear-gradient(to right, var(--track, var(--color-orange)) var(--fill, 0%), var(--color-line) var(--fill, 0%));
+  }
+  .slider::-moz-range-track { height: 14px; border-radius: 99px; background: var(--color-line); }
+  .slider::-moz-range-progress { height: 14px; border-radius: 99px; background: var(--track, var(--color-orange)); }
+  .slider::-webkit-slider-thumb {
+    appearance: none; width: 36px; height: 36px; margin-top: -11px; border-radius: 50%;
+    background: var(--color-ink); border: 5px solid var(--color-lime);
+  }
+  .slider::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: var(--color-ink); border: 5px solid var(--color-lime); }
+
+  dialog.sheet { margin: auto auto 0; width: 100%; max-width: 560px; max-height: 92dvh; border-radius: 32px 32px 0 0; }
+  @media (min-width: 640px) { dialog.sheet { margin: auto; border-radius: 32px; } }
+  dialog.sheet[open] { animation: sheet-in 320ms var(--ease-out-strong); }
+  dialog.sheet::backdrop { background: rgb(43 15 58 / 0.55); animation: fade-in 200ms ease-out; }
+}
+
+@keyframes sheet-in { from { transform: translateY(40px); opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes flag-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.flag { transform-box: fill-box; transform-origin: top center; animation: flag-sway 3.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .flag, dialog.sheet[open], dialog.sheet::backdrop { animation: none; }
+}
+
+/* One arrow for every select, set in from the edge. */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%232B0F3A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.6rem !important;
+  text-overflow: ellipsis;
+}

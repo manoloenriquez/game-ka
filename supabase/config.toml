@@ -1,0 +1,23 @@
+project_id = "game-ka"
+
+[api]
+port = 56321
+# The gameka schema is private on purpose: never add it here.
+schemas = ["public"]
+
+[db]
+port = 56322
+shadow_port = 56320
+major_version = 17
+
+[db.seed]
+enabled = false
+
+[studio]
+enabled = false
+port = 56323
+
+[auth]
+enabled = true
+site_url = "http://localhost:4400"
+enable_anonymous_sign_ins = false
