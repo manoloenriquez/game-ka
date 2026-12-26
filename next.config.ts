@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   poweredByHeader: false,
   devIndicators: false,
-  outputFileTracingIncludes: { "/**": ["./supabase/migrations/*.sql", "./assets/**/*", "./public/covers/*.svg"] },
+  outputFileTracingIncludes: { "/**": ["./supabase/migrations/*.sql", "./supabase/*.crt","./assets/**/*", "./public/covers/*.svg"] },
   async headers() {
     return [
       {

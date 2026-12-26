@@ -59,4 +59,4 @@ SSE "version changed" ──┘            └→ lib/engine (pure functions, no
 - **Every change** runs in one transaction that locks the hangout, so simultaneous votes, edits and finalizing line up.
 - **Same SQL everywhere.** The embedded database is real Postgres (PGlite) and runs the Supabase migration unchanged.
 
-More detail: [recommendations and privacy](docs/RECOMMENDATIONS.md), [moving to Supabase](docs/SUPABASE.md), [plan](PLAN.md).
+More detail: [recommendations and privacy](docs/RECOMMENDATIONS.md), [Supabase and hosting](docs/SUPABASE.md), [plan](PLAN.md).

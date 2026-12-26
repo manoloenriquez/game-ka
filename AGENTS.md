@@ -1,6 +1,7 @@
 # Game Ka?: agent guide
 
-**Purpose:** mobile-first group planning for Filipino friend groups. Local MVP, no external services.
+**Purpose:** mobile-first group planning for Filipino friend groups. Runs locally with no external services; hosted at
+https://game-ka.vercel.app (see `docs/SUPABASE.md`).
 **Stack:** Next.js 16 (App Router), React 19, TypeScript 6 strict, Tailwind 4, Motion, zod 4, Postgres (embedded PGlite or
 Supabase). pnpm 10, port 4400.
 
@@ -22,7 +23,7 @@ First command: `pnpm dev`. Before finishing: `pnpm check && pnpm test:e2e`. Setu
 - Options can be added or removed, not edited, so votes never end up on a different deal.
 - Days are `YYYY-MM-DD` strings and times are minutes from that day's midnight in Manila, going past 1440 after midnight.
   Show a plan's day with `planDay`, never the raw `date`.
-- Write SQL that runs on both PGlite and Supabase. Once this is deployed, add new migrations instead of editing the first.
+- Write SQL that runs on both PGlite and Supabase. The first migration is live, so add new ones instead of editing it.
 - One process per `.data/pg` folder. Set `GAMEKA_DATA_DIR` to run a second server.
 - `localhost` and `127.0.0.1` count as two different people.
 - Image fonts are in `assets/`. Characters they lack must be filtered by `printable()`, or the renderer downloads fonts.

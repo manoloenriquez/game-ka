@@ -18,6 +18,21 @@ connection is cut off, browsers reconnect, and they poll in between.
 
 Don't point the app at a Supabase database that was filled by anything other than this migration.
 
+## The hosted copy
+
+https://game-ka.vercel.app, on Vercel project `game-ka` (Hobby, Tokyo) and the shared `dev-sandbox` Supabase project (also
+Tokyo). Deploy the current folder with `npx vercel@latest deploy --prod`. Pushing to GitHub doesn't deploy.
+
+- **Login:** the server connects as `gameka_server`, which has no rights of its own and can only switch to `gameka_app`.
+  Its password exists only in Vercel's sensitive variables. To replace it, run `alter role gameka_server password '…'` and
+  update `DATABASE_URL` and `DATABASE_LISTEN_URL`.
+- **Addresses:** both go through `aws-1-ap-northeast-1.pooler.supabase.com`, port 6543 for queries and 5432 for `LISTEN`.
+  They end in `?sslmode=verify-full&sslrootcert=supabase/prod-ca-2021.crt`, Supabase's public certificate.
+- **Live updates:** Vercel ends responses after 300 seconds, so the stream closes itself at 280 and browsers reconnect.
+- **New migrations:** apply them to `dev-sandbox` before deploying. The app doesn't migrate a hosted database itself.
+- **Test it:** `E2E_BASE_URL=https://game-ka.vercel.app pnpm exec playwright test`. This leaves test hangouts behind and
+  resets the public demos.
+
 ## Schema (`gameka`)
 
 | Table | Holds |
