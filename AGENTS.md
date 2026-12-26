@@ -1,7 +1,7 @@
 # Game Ka?: agent guide
 
 **Purpose:** mobile-first group planning for Filipino friend groups. Runs locally with no external services; hosted at
-https://game-ka.vercel.app (see `docs/SUPABASE.md`).
+https://game-ka.vercel.app. This repo is public, so keep hosting specifics out of it.
 **Stack:** Next.js 16 (App Router), React 19, TypeScript 6 strict, Tailwind 4, Motion, zod 4, Postgres (embedded PGlite or
 Supabase). pnpm 10, port 4400.
 
